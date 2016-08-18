@@ -640,6 +640,8 @@ void Config::getParametersFromFile(const QString& aFile)
 
     if(settings->contains("key"))
         setKey(settings->value("key").toString());
+    if(settings->contains("url"))
+        setHost(settings->value("url").toString());
     if(settings->contains("test_key"))
         setTestKey(settings->value("test_key").toString());
     if(settings->contains("version_code"))

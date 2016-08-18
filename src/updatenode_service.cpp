@@ -134,8 +134,10 @@ bool Service::checkForUpdates(UpdateNode::Config* aConfig)
 
     if(!globalConfig->getHost().isEmpty())
     {
-        UpdateNode::Logging() << "WARNING: Running in HTTP mode";
+        if(UpdateNode::Config::Instance()->getHost().contains("http://"))
+            UpdateNode::Logging() << "WARNING: Running in HTTP mode";
         url = url.fromUserInput(globalConfig->getHost());
+        UpdateNode::Logging() << "REQUEST: " << url.toString();
     }
 
     if(!aConfig->isAutoPrxy())
@@ -284,7 +286,7 @@ void Service::requestReceived(QNetworkReply* reply)
         temp.setCode(config->product().getCode());
 
         QString iconUrl = config->product().getIconUrl();
-        if(!UpdateNode::Config::Instance()->getHost().isEmpty())
+        if(UpdateNode::Config::Instance()->getHost().contains("https://"))
             m_pDownloader->doDownload(iconUrl.replace("https", "http"), temp);
         else
             m_pDownloader->doDownload(iconUrl, temp);

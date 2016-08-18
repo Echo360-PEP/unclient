@@ -76,7 +76,7 @@ uint MacCommander::runProcessElevated(const QString &path,
         commandLine[i] = new char[strlen(parameters.at(i).toStdString().c_str())+1];
         memcpy(commandLine[i], parameters.at(i).toStdString().c_str(), strlen(parameters.at(i).toStdString().c_str())+1);
     }
-    commandLine[parameters.size()] = ((char)NULL);
+    commandLine[parameters.size()] = ((char *)NULL);
 
     char *prompt = NULL;
     size_t promptLen = newDescription.length();

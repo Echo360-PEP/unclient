@@ -77,6 +77,7 @@ int printHelp()
             + "  -sp <png_file> \tsplash screen (PNG)\n"
             + "  -ident <custom>\tadditional client identifier (optional)\n"
             + "  -exec <command>\tlaunches command before terminating\n"
+            + "  -url <url/api> \tUpdateNode API URL\n"
             + "\n";
 
 #ifdef Q_OS_UNIX
@@ -178,6 +179,10 @@ int main(int argc, char *argv[])
 
         if(argument == "-k" && hasNext)
             config->setKey(arguments.at(i+1));
+        else if(argument == "-url" && hasNext)
+        {
+            config->setHost(arguments.at(i+1));
+        }
         else if(argument == "-t" && hasNext)
             config->setTestKey(arguments.at(i+1));
         else if(argument == "-vc" && hasNext)
