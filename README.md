@@ -1,4 +1,8 @@
 [![logo](http://updatenode.com/images/logo/updatenode_96.png)](http://www.updatenode.com)
+
+# *** This is a fork of https://github.com/updatenode/unclient
+# *** It has been customized for use with https://updatenode.turningtechnologies.com
+
 # Welcome to UpdateNode's unclient
 
 UpdateNode is a Update and Messaging System for your software.
