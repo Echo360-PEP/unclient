@@ -23,7 +23,6 @@
 
 #include <QFile>
 #include <QCryptographicHash>
-
 #include <openssl/evp.h>
 #include <openssl/pem.h>
 #include <openssl/err.h>
@@ -61,10 +60,10 @@ bool Security::validateChecksum(const QString& aFileName, const QString& aHashRe
 Static method to validate checksum for a given aFileName, aHashReference and selected hashing algorithm
 \note Following algorithms are supported: MD5, SHA-1, SHA-224, SHA-256, SHA-384 and SHA-512
 */
-bool Security::validateChecksum(const QString& aFileName, const QString& aHashReference, const QString aAlgorithm)
+bool Security::validateChecksum(const QString& aFileName, const QString& aHashReference, const QString& aAlgorithm)
 {
     if(aHashReference.toLower() == Security::generateChecksum(aFileName, aAlgorithm.toLower()).toLower())
-        return true;
+       return true;
     else
        return false;
 }
@@ -102,12 +101,10 @@ QString Security::generateChecksum(const QString& aFileName, const QString& aAlo
 
     EVP_DigestInit(&ctx, alg);
 
-    const int block_size = 1024*1024;
-    char buffer[block_size];
-    int bytes_read;
-
-    while( (bytes_read = file.read(buffer, block_size))>0)
-        EVP_DigestUpdate(&ctx, buffer, bytes_read);
+    while(!file.atEnd()){
+        QByteArray array = file.read(8192);
+      EVP_DigestUpdate(&ctx, array, array.size());
+    }
 
     file.close();
 
@@ -117,6 +114,7 @@ QString Security::generateChecksum(const QString& aFileName, const QString& aAlo
     EVP_MD_CTX_cleanup(&ctx);
 
     return QString(block.toHex());
+//#endif
 }
 
 /*!
@@ -129,15 +127,12 @@ QString Security::generateChecksum(const QString& aFileName)
     if(!file.open(QIODevice::ReadOnly))
         return QString();
 
-    const int block_size = 10*1024;
-    char buffer[block_size];
-    int bytes_read;
-
     QCryptographicHash::Algorithm hash_alg = QCryptographicHash::Sha1;
     QCryptographicHash hash(hash_alg);
 
-    while( (bytes_read = file.read(buffer, block_size))>0)
-        hash.addData(buffer, bytes_read);
+    while(!file.atEnd()){
+      hash.addData(file.read(8192));
+    }
 
     file.close();
 

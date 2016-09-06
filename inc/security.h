@@ -32,7 +32,7 @@ namespace UpdateNode
         public:
             static bool validateChecksumData(const QByteArray& aData, const QString& aHashReference);
             static bool validateChecksum(const QString& aFileName, const QString& aHashReference);
-            static bool validateChecksum(const QString& aFileName, const QString& aHashReference, const QString aAlgorithm);
+            static bool validateChecksum(const QString& aFileName, const QString& aHashReference, const QString& aAlgorithm);
             static QString generateChecksumData(const QByteArray& aData);
             static QString generateChecksum(const QString& aFileName);
             static QString generateChecksum(const QString& aFileName, const QString& aAlorithm);
