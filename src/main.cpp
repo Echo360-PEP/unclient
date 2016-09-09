@@ -141,6 +141,8 @@ int main(int argc, char *argv[])
     a.setQuitOnLastWindowClosed(false);
 
     UpdateNode::Config* config = UpdateNode::Config::Instance();
+    // set default Host URL
+    config->setHost(QString(UPDATENODE_SERVICE_URL).replace("https", "http"));
 
     QString mode;
     QString argument;
@@ -201,7 +203,7 @@ int main(int argc, char *argv[])
             config->setVersion(arguments.at(i+1));
         }
         else if(argument == "-http")
-            config->setHost(QString(UPDATENODE_SERVICE_URL).replace("https", "http"));
+            config->setHost(config->getHost().replace("https", "http"));
         else if(argument == "-s")
             config->setSilent(true);
         else if(argument == "-r")

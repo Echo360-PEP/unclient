@@ -666,7 +666,7 @@ void Config::getParametersFromFile(const QString& aFile)
     if(settings->contains("silent"))
         setSilent(settings->value("silent").toString().toLower()=="true");
     if(settings->contains("http") && settings->value("http").toString().toLower()=="true")
-        setHost(QString(UPDATENODE_SERVICE_URL).replace("https", "http"));
+        setHost(getHost().replace("https", "http"));
     if(settings->contains("systemtray"))
         setSystemTray(settings->value("systemtray").toString().toLower()=="true");
     if(settings->contains("relaunch"))
